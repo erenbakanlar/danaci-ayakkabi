@@ -20,6 +20,13 @@ export const siteConfig = {
   showPrices: true as boolean,
   commerceEnabled: false as boolean,
 
+  /**
+   * Meta (Facebook/Instagram) reklam pikseli. Boş bırakılırsa piksel yüklenmez.
+   * Olaylar: sayfa görüntüleme, ürün görüntüleme (ViewContent) ve WhatsApp
+   * tıklaması (Contact). Kodu: components/analytics/MetaPixel.tsx, lib/fbq.ts
+   */
+  metaPixelId: "1714395276765032",
+
   whatsapp: {
     /** Uluslararası formatta, başında + ve boşluk olmadan: 90XXXXXXXXXX */
     number: "905363030827",

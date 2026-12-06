@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { trackWhatsAppContact } from "@/lib/fbq";
 import { buildProductMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Product } from "@/types/product";
 
@@ -57,6 +58,8 @@ export function PurchaseAction({
         href={buildWhatsAppUrl(message)}
         target="_blank"
         rel="noopener noreferrer"
+        data-product-id={product.slug}
+        data-product-name={product.name}
         className={buttonClass}
       >
         <WhatsAppIcon width={iconSize} height={iconSize} />
@@ -156,6 +159,8 @@ export function PurchaseAction({
               product.colors.length === 1 ? product.colors[0] : pickedColor,
             intent,
           });
+          // Bağlantı değil, buton: tıklama burada bildirilir.
+          trackWhatsAppContact({ id: product.slug, name: product.name });
           window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
         }}
         className={`mt-1 ${buttonClass}`}

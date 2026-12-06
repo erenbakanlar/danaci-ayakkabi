@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { TrackViewContent } from "@/components/analytics/TrackViewContent";
 import { DiscountBadge, Price } from "@/components/product/Price";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { PurchaseAction } from "@/components/product/PurchaseAction";
 import { Container } from "@/components/ui/Container";
 import { getProductBySlug, getProducts } from "@/lib/products";
+import { siteConfig } from "@/lib/site-config";
 
 const CATEGORY_LABEL = { kadin: "Kadın", erkek: "Erkek" } as const;
 
@@ -55,6 +57,12 @@ async function ProductDetail({ slug }: { slug: string }) {
 
   return (
     <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <TrackViewContent
+        id={product.slug}
+        name={product.name}
+        category={CATEGORY_LABEL[product.category]}
+        price={siteConfig.showPrices ? product.price : undefined}
+      />
       <div className="relative">
         <DiscountBadge product={product} size="lg" />
         <ProductGallery
