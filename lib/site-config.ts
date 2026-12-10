@@ -1,15 +1,14 @@
 /**
  * Site genelindeki sabit bilgiler. Marka adı, iletişim ve menüler
  * buradan okunur; bileşenlere elle yazılmaz.
- *
- * TODO: `url` hâlâ örnek değer; alan adı belli olunca değiştirin.
  */
 export const siteConfig = {
   name: "DANACI",
   fullName: "Danacı Ayakkabı",
   description:
     "Danacı Ayakkabı — kadın ve erkek ayakkabı koleksiyonu. Sipariş için WhatsApp'tan yazın.",
-  url: "https://www.example.com",
+  /** Sitenin adresi: WhatsApp mesajındaki ürün linki, paylaşım önizlemeleri (sonunda / yok) */
+  url: "https://danaci07.com.tr",
 
   /**
    * Vitrin / e-ticaret anahtarları. Fiyat verisi Product'ta durur;
