@@ -63,36 +63,6 @@ export const siteConfig = {
   /** "Büyük Numara" bölümüne girecek en küçük numara */
   largeSizeFrom: 47,
 
-  /**
-   * Sayfa her açıldığında gelen kampanya kartı
-   * (components/layout/CampaignPopup). Header'daki `navLabel` bağlantısı da
-   * kartı yeniden açar. `enabled: false` ile tamamen kapatılır.
-   * TODO: metin ve maddeler geçici; kampanya ayrıntıları gelince güncellenecek.
-   */
-  campaign: {
-    enabled: true as boolean,
-    navLabel: "Kasım Kampanyaları",
-    navLabelShort: "Kampanyalar",
-    badge: "Kasım'a özel",
-    title: "Dev Kasım İndirimleri",
-    text: "Sezonun en sevilen deri modellerinde Kasım'a özel fiyatlar sizi bekliyor.",
-    details: [
-      "Seçili kadın ve erkek modellerinde indirim",
-      "Stoklarla sınırlı fırsatlar",
-      "Ayrıntılar ve numara bilgisi için WhatsApp'tan yazın",
-    ],
-    /**
-     * Arka plandaki bulanık fotoğraf. Şimdilik Unsplash'ten (ücretsiz lisans);
-     * kendi model fotoğrafınızı public/ altına koyup yolunu buraya yazın.
-     */
-    image: {
-      src: "https://images.unsplash.com/photo-1426649397221-b62c5a7824ee?auto=format&fit=crop&w=1200&q=70",
-      credit: "Fotoğraf: Alexander Andrews / Unsplash",
-    },
-    whatsappMessage:
-      "Merhaba, Kasım indirimleriniz hakkında bilgi almak istiyorum.",
-  },
-
   /** group: "shop" header'da solda (kategoriler), "info" sağda durur. */
   nav: [
     { label: "Kadın", href: "/kadin", group: "shop" },

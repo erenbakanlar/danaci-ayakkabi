@@ -82,7 +82,7 @@ panelde düzenlenen ya da silinen eski ürünlere dokunulmaz.
 
 ## Önemli dosyalar
 
-- `lib/site-config.ts`: iletişim bilgileri, menü, kampanya kartı, fiyat ve sepet anahtarları
+- `lib/site-config.ts`: iletişim bilgileri, menü, fiyat ve sepet anahtarları
 - `lib/products.ts`: sitenin ürün verisine eriştiği tek yer (önbellekli; ileride e-ticaret API'siyle değişebilir)
 - `lib/server/`: veritabanı, ürün işlemleri, panel girişi, fotoğraf yükleme
 - `app/yonetim/`: yönetim paneli

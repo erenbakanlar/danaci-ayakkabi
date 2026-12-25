@@ -1,6 +1,5 @@
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
-import { CampaignPopup } from "@/components/layout/CampaignPopup";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -16,7 +15,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <LocationSection />
       <Footer />
       <FloatingContact />
-      <CampaignPopup />
       <MetaPixel />
     </>
   );

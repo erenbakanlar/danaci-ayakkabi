@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CloseIcon, MenuIcon, SearchIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { openCampaign } from "@/lib/campaign";
 import { siteConfig } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -13,18 +12,6 @@ const iconButton =
 
 const navLink =
   "whitespace-nowrap text-xs uppercase tracking-label underline-offset-8 hover:underline aria-[current=page]:underline xl:text-sm";
-
-const { campaign } = siteConfig;
-
-/** Kampanya bağlantısının önündeki yanıp sönen nokta */
-function CampaignDot() {
-  return (
-    <span aria-hidden="true" className="relative flex h-2 w-2">
-      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-khaki opacity-60 motion-reduce:animate-none" />
-      <span className="relative inline-flex h-2 w-2 rounded-full bg-khaki" />
-    </span>
-  );
-}
 
 // Masaüstünde kategoriler solda, bilgi sayfaları sağda durur.
 const shopNav = siteConfig.nav.filter((item) => item.group === "shop");
@@ -99,18 +86,6 @@ export function Header() {
 
         {/* Sağ: bilgi sayfaları + WhatsApp */}
         <div className="flex items-center justify-end gap-6 xl:gap-8">
-          {campaign.enabled ? (
-            <button
-              type="button"
-              onClick={openCampaign}
-              className={`${navLink} hidden cursor-pointer items-center gap-2 lg:inline-flex`}
-            >
-              <CampaignDot />
-              {/* Dar masaüstünde logoya değmesin diye kısa ad */}
-              <span className="xl:hidden">{campaign.navLabelShort}</span>
-              <span className="hidden xl:inline">{campaign.navLabel}</span>
-            </button>
-          ) : null}
           <nav aria-label="Bilgi sayfaları" className="hidden lg:block">
             <ul className="flex items-center gap-6 xl:gap-8">
               {infoNav.map((item) => (
@@ -146,21 +121,6 @@ export function Header() {
           className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto border-t border-border bg-background lg:hidden"
         >
           <ul className="px-gutter py-4">
-            {campaign.enabled ? (
-              <li className="border-b border-border">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    openCampaign();
-                  }}
-                  className="flex w-full cursor-pointer items-center gap-3 py-5 text-left text-lg uppercase tracking-label"
-                >
-                  <CampaignDot />
-                  {campaign.navLabel}
-                </button>
-              </li>
-            ) : null}
             {siteConfig.nav.map((item) => (
               <li key={item.href} className="border-b border-border">
                 <Link

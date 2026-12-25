@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Yönetim paneli düzeni: sitenin menüsü ve kampanya kartı burada yok. */
+/** Yönetim paneli düzeni: sitenin menüsü burada yok. */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-full bg-surface/40">

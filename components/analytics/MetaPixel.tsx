@@ -27,7 +27,7 @@ function PageViewTracker() {
 
 /**
  * Sitedeki tüm WhatsApp bağlantılarının (sipariş butonu, sabit buton, alt
- * bilgi, kampanya kartı…) tıklamalarını tek yerden "Contact" olarak bildirir.
+ * bilgi…) tıklamalarını tek yerden "Contact" olarak bildirir.
  * Bağlantıda data-product-id / data-product-name varsa ürün bilgisi eklenir.
  */
 function WhatsAppClickTracker() {
